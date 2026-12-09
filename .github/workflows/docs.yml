@@ -1,0 +1,17 @@
+name: docs
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  release:
+    types: [published]
+
+jobs:
+  docs:
+    uses: quantum-aspen/aspen-docs/.github/workflows/python-library.yml@main
+    with:
+      library: example-hello-world
+    secrets: inherit
+    permissions:
+      contents: read
+      pull-requests: write
