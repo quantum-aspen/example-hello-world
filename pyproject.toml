@@ -1,0 +1,39 @@
+[project]
+name = "example-hello-world"
+version = "0.1.0"
+description = "An example library that demonstrates the ASPEN-NET documentation pipeline."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "hello_world"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "ruff>=0.15",
+]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/F: pycodestyle and pyflakes errors, I: import order, B: likely bugs,
+# UP: outdated syntax, D: docstring rules (Google style).
+select = ["E", "F", "I", "B", "UP", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules"
