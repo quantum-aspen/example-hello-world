@@ -1,0 +1,38 @@
+[tools]
+uv = "0.13.13"
+python = "3.13.18"
+
+[env]
+# Without this, uv prefers its own downloaded Python over the one mise pins above.
+UV_PYTHON_PREFERENCE = "only-system"
+
+[tasks.test]
+description = "Run the tests, including the examples in docstrings"
+run = "uv run pytest"
+
+[tasks.lint]
+description = "Check the code with ruff, without changing it"
+run = ["uv run ruff check", "uv run ruff format --check"]
+
+[tasks.format]
+description = "Fix what ruff can fix, and format the code"
+run = ["uv run ruff check --fix", "uv run ruff format"]
+
+[tasks.check]
+description = "Lint and test: what CI runs"
+depends = ["lint", "test"]
+
+[tasks.docs]
+description = "Serve the central docs site with this working copy in it"
+run = '''
+set -eu
+repo="${ASPEN_DOCS_REPO:-https://github.com/quantum-aspen/aspen-docs.git}"
+if [ -d .docs-site/.git ]; then
+  git -C .docs-site pull --ff-only
+else
+  git clone "$repo" .docs-site
+fi
+cd .docs-site
+mise trust --yes . >/dev/null
+exec mise run dev-with "$OLDPWD"
+'''
