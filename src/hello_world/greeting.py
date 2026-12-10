@@ -42,6 +42,8 @@ class Greeting:
 def greet(name: str, *, punctuation: str = "!") -> Greeting:
     """Greet one person by name.
 
+    Preview test: this sentence exists only on the pull request preview.
+
     For a more formal greeting, use
     [`greet_formally`][hello_world.formal.greet_formally].
 
