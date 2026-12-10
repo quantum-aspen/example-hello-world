@@ -3,7 +3,7 @@ import dataclasses
 import pytest
 
 from hello_world import Greeting, greet
-from hello_world.formal import greet_formally
+from hello_world.formal import greet_politely
 
 
 def test_greet_uses_the_name_and_default_punctuation():
@@ -24,11 +24,11 @@ def test_greeting_prints_its_text():
     assert str(greet("Ada")) == "Hello, Ada!"
 
 
-def test_greet_formally_adds_a_title_but_keeps_the_recipient_plain():
-    greeting = greet_formally("Ada")
+def test_greet_politely_adds_a_title_but_keeps_the_recipient_plain():
+    greeting = greet_politely("Ada")
     assert greeting.text == "Good day, Dr. Ada."
     assert greeting.recipient == "Ada"
 
 
-def test_greet_formally_accepts_another_title():
-    assert greet_formally("Ada", title="Prof.").text == "Good day, Prof. Ada."
+def test_greet_politely_accepts_another_title():
+    assert greet_politely("Ada", title="Prof.").text == "Good day, Prof. Ada."

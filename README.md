@@ -16,7 +16,7 @@ It has three public pieces:
 |---|---|
 | `hello_world.Greeting` | A frozen dataclass (a class that cannot be changed after it is created) holding who was greeted and the words of the greeting |
 | `hello_world.greet` | Makes a plain `Greeting` from a name |
-| `hello_world.formal.greet_formally` | Makes a `Greeting` with a title, in a second module so the site shows more than one module page |
+| `hello_world.formal.greet_politely` | Makes a `Greeting` with a title, in a second module so the site shows more than one module page |
 
 [`example-hello-friends`](https://github.com/quantum-aspen/example-hello-friends) builds on this library. Its documentation links into this library's pages.
 

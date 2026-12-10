@@ -43,7 +43,7 @@ def greet(name: str, *, punctuation: str = "!") -> Greeting:
     """Greet one person by name.
 
     For a more formal greeting, use
-    [`greet_formally`][hello_world.formal.greet_formally].
+    [`greet_politely`][hello_world.formal.greet_politely].
 
     Args:
         name: The name of the person to greet.
